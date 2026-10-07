@@ -1101,9 +1101,9 @@
       <span class="nav-icon">📋</span>
       <span class="nav-label">Rules</span>
     </div>
-    <div class="nav-tab" data-tab="prbook" onclick="switchTab('prbook')">
-      <span class="nav-icon">💪</span>
-      <span class="nav-label">PR Book</span>
+    <div class="nav-tab" data-tab="quotebook" onclick="switchTab('quotebook')">
+      <span class="nav-icon">💬</span>
+      <span class="nav-label">Quotes</span>
     </div>
     <div class="nav-tab" data-tab="study" onclick="switchTab('study')">
       <span class="nav-icon">📚</span>
@@ -1182,7 +1182,7 @@
     <div class="section" id="tab-rules">
       <div class="card">
         <div class="card-title">📋 Scoring Rules</div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Current rules effective from Jul 13, 2026 — Activity tiers updated Aug 24, 2026</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Current rules effective from Jul 13, 2026 — Activity tiers updated Aug 24, 2026 — Missed Log Penalty added Sep 14, 2026</div>
 
         <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;padding:6px 0 4px;">EARN POINTS</div>
         <div class="rules-item"><span class="ri-label">🏋️ Gym / Sports session</span><span class="ri-pts pos">+10 pts</span></div>
@@ -1193,7 +1193,7 @@
           <span style="font-size:11px;color:var(--muted);padding-left:2px;">0 pts. Tiers effective from Aug 24, 2026 — before that, Activity was a flat +5 pts.</span>
         </div>
         <div class="rules-item"><span class="ri-label">🧠 Productive Day — study, learn, quality time, fun outside</span><span class="ri-pts pos">+3 pts</span></div>
-        <div class="rules-item"><span class="ri-label">⭐ Good Day Bonus — Gym (pts) + Activity + Protein 75g+ + No Bad Habits</span><span class="ri-pts bonus">+4 bonus</span></div>
+        <div class="rules-item"><span class="ri-label">⭐ Good Day Bonus — Gym (pts) + Activity + Protein 75g+ + No Bad Habits + Productive Day</span><span class="ri-pts bonus">+4 bonus</span></div>
 
         <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;padding:14px 0 4px;">🥩 PROTEIN</div>
         <div class="rules-item"><span class="ri-label">🥩 0–50g</span><span class="ri-pts neg">−3 pts</span></div>
@@ -1209,7 +1209,7 @@
         <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;padding:14px 0 4px;">🔥 GYM STREAK</div>
         <div class="rules-item" style="flex-direction:column;align-items:flex-start;gap:3px;">
           <span class="ri-label">Rolling 5/7 window — need 5 gym days in any 7-day period</span>
-          <span style="font-size:11px;color:var(--muted);padding-left:2px;">2 rest days per week are built-in. Missing a 3rd breaks the streak.</span>
+          <span style="font-size:11px;color:var(--muted);padding-left:2px;">2 rest days per week are built-in. Missing a 3rd breaks the streak. A day that ends as a Missed Log Penalty counts as a no-gym day.</span>
         </div>
         <div class="rules-item" style="flex-direction:column;align-items:flex-start;gap:3px;">
           <span class="ri-label">Max 5 consecutive gym days earn pts — 6th day = 0 gym pts</span>
@@ -1226,8 +1226,12 @@
 
         <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;padding:14px 0 4px;">⭐ GOOD DAY STREAK</div>
         <div class="rules-item" style="flex-direction:column;align-items:flex-start;gap:3px;">
-          <span class="ri-label">Good Day = Gym (pts) + Activity + Protein 75g+ + No Bad Habits</span>
+          <span class="ri-label">Good Day = Gym (pts) + Activity + Protein 75g+ + No Bad Habits + Productive Day</span>
           <span style="font-size:11px;color:var(--muted);padding-left:2px;">Rest days (no gym) are neutral — they don't break the streak if you did Activity + No Bad Habits. Otherwise streak resets.</span>
+        </div>
+        <div class="rules-item" style="flex-direction:column;align-items:flex-start;gap:3px;">
+          <span class="ri-label">A Missed Log Penalty day breaks the Good Day streak</span>
+          <span style="font-size:11px;color:var(--muted);padding-left:2px;">Unlike a logged rest day, a day with nothing logged is not neutral — the streak resets to 0 and restarts from the next good day. The gym streak is unaffected beyond counting that day as a no-gym day.</span>
         </div>
         <div class="rules-item" style="flex-direction:column;align-items:flex-start;gap:3px;">
           <span class="ri-label">Streak resets to 0 if gym streak breaks</span>
@@ -1254,7 +1258,7 @@
         <div class="rules-item"><span class="ri-label">⏰ Missed Log Penalty — day's edit window closed with nothing ever logged</span><span class="ri-pts neg">−63 pts</span></div>
         <div class="rules-item" style="flex-direction:column;align-items:flex-start;gap:3px;">
           <span class="ri-label">Effective from Sep 14, 2026</span>
-          <span style="font-size:11px;color:var(--muted);padding-left:2px;">Each day can only be logged up to the following day (grace period). Once that window passes with no entry at all, it's locked in as a Missed Log Penalty in Total Points, Weekly Points, and Log History.</span>
+          <span style="font-size:11px;color:var(--muted);padding-left:2px;">Each day can only be logged up to the following day (grace period). Once that window passes with no entry at all, it's locked in as a Missed Log Penalty in Total Points, Weekly Points, and Log History. It also breaks the Good Day streak and counts as a no-gym day for the gym streak.</span>
         </div>
       </div>
 
@@ -1294,9 +1298,9 @@
       </div>
     </div>
 
-    <!-- ── PR BOOK ── -->
-    <div class="section" id="tab-prbook">
-      <div id="prbookArea"></div>
+    <!-- ── QUOTE BOOK ── -->
+    <div class="section" id="tab-quotebook">
+      <div id="quotebookArea"></div>
     </div>
 
   </div>
@@ -1742,7 +1746,7 @@ function goodDayStreakOnDay(username, dateStr) {
       const e = log[d];
       if (!e || !e.gym) {
         // rest day: neutral only if activity done + no bad habits; else break
-        if (!e) continue;
+        if (!e) { if (isMissedLogDay(username, d)) break; continue; }
         const restOk = d < '2026-06-26'
           || (activityDone(e.activity, d) && (e.badHabits || []).length === 0);
         if (!restOk) break;
@@ -1772,6 +1776,11 @@ function goodDayStreakOnDay(username, dateStr) {
     else break;
   }
   return streak;
+}
+
+function isMissedLogDay(username, dateStr) {
+  const r = calcDayScore(undefined, username, dateStr);
+  return !!(r && r.missed);
 }
 
 function calcDayScore(entry, username, dateStr) {
@@ -2084,7 +2093,7 @@ function calcCycleGoodDayStreak(username, upToDate, cycleStart) {
     const d = dates[i];
     const e = log[d];
     if (!e || !e.gym) {
-      if (!e) continue;
+      if (!e) { if (isMissedLogDay(username, d)) break; continue; }
       const restOk = activityDone(e.activity, d) && (e.badHabits || []).length === 0;
       if (!restOk) break;
       continue;
@@ -2552,7 +2561,7 @@ function switchTab(tab) {
   if (tab === 'awards') renderAwards();
   if (tab === 'rules') renderAdminPanel();
   if (tab === 'study') renderStudyTab();
-  if (tab === 'prbook') renderPRBook();
+  if (tab === 'quotebook') renderQuoteBook();
 }
 
 // ── RENDER ALL ──
@@ -4010,476 +4019,550 @@ function renderStudyWeeks() {
   }).join('');
 }
 
-// ── PR BOOK ──
+// ── QUOTE BOOK ──
+// Mood tags: S = strong week (celebrate / keep going), T = steady (consistency / process),
+// W = wake-up call (tough love after a slipping week), F = funny / light (can show on any week).
+const QUOTES = [
+  // ── S: strong ──
+  { m: 'S', q: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", a: "Will Durant" },
+  { m: 'S', q: "Fortune favors the bold.", a: "Virgil" },
+  { m: 'S', q: "Well begun is half done.", a: "Aristotle" },
+  { m: 'S', q: "Veni, vidi, vici.", a: "Julius Caesar" },
+  { m: 'S', q: "He who conquers others is strong; he who conquers himself is mighty.", a: "Lao Tzu" },
+  { m: 'S', q: "The first and greatest victory is to conquer yourself.", a: "Plato" },
+  { m: 'S', q: "Today is victory over yourself of yesterday; tomorrow is your victory over lesser men.", a: "Miyamoto Musashi" },
+  { m: 'S', q: "Nothing great was ever achieved without enthusiasm.", a: "Ralph Waldo Emerson" },
+  { m: 'S', q: "Well done is better than well said.", a: "Benjamin Franklin" },
+  { m: 'S', q: "Arise, awake, and stop not till the goal is reached.", a: "Swami Vivekananda" },
+  { m: 'S', q: "Don't chase success, chase excellence, and success will follow you.", a: "Rancho, 3 Idiots" },
+  { m: 'S', q: "Float like a butterfly, sting like a bee.", a: "Muhammad Ali" },
+  { m: 'S', q: "I don't count my sit-ups. I only start counting when it starts hurting, because they're the only ones that count.", a: "Muhammad Ali" },
+  { m: 'S', q: "Don't count the days, make the days count.", a: "Muhammad Ali" },
+  { m: 'S', q: "Success is no accident. It is hard work, perseverance, learning, studying, sacrifice and most of all, love of what you are doing.", a: "Pelé" },
+  { m: 'S', q: "The mind is the limit. As long as the mind can envision the fact that you can do something, you can do it.", a: "Arnold Schwarzenegger" },
+  { m: 'S', q: "Strength does not come from winning. Your struggles develop your strengths.", a: "Arnold Schwarzenegger" },
+  { m: 'S', q: "Everything negative — pressure, challenges — is all an opportunity for me to rise.", a: "Kobe Bryant" },
+  { m: 'S', q: "Great things come from hard work and perseverance. No excuses.", a: "Kobe Bryant" },
+  { m: 'S', q: "I don't think limits.", a: "Usain Bolt" },
+  { m: 'S', q: "No human is limited.", a: "Eliud Kipchoge" },
+  { m: 'S', q: "You miss 100% of the shots you don't take.", a: "Wayne Gretzky" },
+  { m: 'S', q: "Talent wins games, but teamwork and intelligence win championships.", a: "Michael Jordan" },
+  { m: 'S', q: "Gold medals aren't really made of gold. They're made of sweat, determination, and a hard-to-find alloy called guts.", a: "Dan Gable" },
+  { m: 'S', q: "Do or do not. There is no try.", a: "Yoda, The Empire Strikes Back" },
+  { m: 'S', q: "To infinity and beyond!", a: "Buzz Lightyear, Toy Story" },
+  { m: 'S', q: "Genius is one percent inspiration, ninety-nine percent perspiration.", a: "Thomas Edison" },
+  { m: 'S', q: "Self-belief and hard work will always earn you success.", a: "Virat Kohli" },
+  { m: 'S', q: "If you want to shine like a sun, first burn like a sun.", a: "A.P.J. Abdul Kalam" },
+  { m: 'S', q: "Victory belongs to the most persevering.", a: "Napoleon Bonaparte" },
+  { m: 'S', q: "Cattle die, kinsmen die, you yourself will die; but the glory never dies for the one who has earned a good name.", a: "Hávamál, Norse poetry" },
+  { m: 'S', q: "Courage is not the absence of fear, but the triumph over it.", a: "Nelson Mandela" },
+  { m: 'S', q: "The credit belongs to the man who is actually in the arena.", a: "Theodore Roosevelt" },
+  { m: 'S', q: "Truth alone triumphs.", a: "Mundaka Upanishad" },
+  { m: 'S', q: "Be water, my friend.", a: "Bruce Lee" },
 
-const PR_BODY_PARTS = [
-  { id: 'chest',        label: 'Chest',          color: '#ef4444', bg: '#fef2f2',
-    svg: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="14" cy="22" rx="9" ry="7" fill="#ef4444" opacity="0.9"/><ellipse cx="34" cy="22" rx="9" ry="7" fill="#ef4444" opacity="0.9"/><rect x="21" y="19" width="6" height="6" rx="3" fill="#ef4444"/><path d="M14 15 Q24 10 34 15" stroke="#ef4444" stroke-width="2" fill="none" opacity="0.5"/></svg>` },
-  { id: 'back',         label: 'Back',            color: '#3b82f6', bg: '#eff6ff',
-    svg: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 14 Q24 8 38 14 L36 36 Q24 40 12 36 Z" fill="#3b82f6" opacity="0.85"/><path d="M24 14 L24 36" stroke="#fff" stroke-width="1.5" opacity="0.6"/><path d="M14 20 Q24 18 34 20" stroke="#fff" stroke-width="1.2" fill="none" opacity="0.5"/><path d="M13 27 Q24 25 35 27" stroke="#fff" stroke-width="1.2" fill="none" opacity="0.5"/></svg>` },
-  { id: 'legs',         label: 'Legs',            color: '#f59e0b', bg: '#fffbeb',
-    svg: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="9" y="10" width="12" height="28" rx="6" fill="#f59e0b" opacity="0.9"/><rect x="27" y="10" width="12" height="28" rx="6" fill="#f59e0b" opacity="0.9"/><rect x="10" y="10" width="10" height="14" rx="5" fill="#f59e0b"/><rect x="28" y="10" width="10" height="14" rx="5" fill="#f59e0b"/></svg>` },
-  { id: 'shoulders',    label: 'Shoulders',       color: '#8b5cf6', bg: '#f5f3ff',
-    svg: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="20" r="8" fill="#8b5cf6" opacity="0.9"/><circle cx="39" cy="20" r="8" fill="#8b5cf6" opacity="0.9"/><circle cx="24" cy="18" r="6" fill="#8b5cf6" opacity="0.5"/><rect x="15" y="16" width="18" height="6" rx="3" fill="#8b5cf6" opacity="0.4"/></svg>` },
-  { id: 'arms',         label: 'Arms',            color: '#06b6d4', bg: '#ecfeff',
-    svg: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 12 Q6 24 10 36" stroke="#06b6d4" stroke-width="8" stroke-linecap="round"/><path d="M40 12 Q42 24 38 36" stroke="#06b6d4" stroke-width="8" stroke-linecap="round"/><ellipse cx="11" cy="22" rx="5" ry="7" fill="#06b6d4"/><ellipse cx="37" cy="22" rx="5" ry="7" fill="#06b6d4"/></svg>` },
-  { id: 'core_cardio',  label: 'Core & Cardio',   color: '#10b981', bg: '#ecfdf5',
-    svg: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="8" width="9" height="9" rx="2" fill="#10b981" opacity="0.9"/><rect x="25" y="8" width="9" height="9" rx="2" fill="#10b981" opacity="0.9"/><rect x="14" y="19" width="9" height="9" rx="2" fill="#10b981" opacity="0.9"/><rect x="25" y="19" width="9" height="9" rx="2" fill="#10b981" opacity="0.9"/><circle cx="32" cy="37" r="4" fill="#ec4899" opacity="0.85"/><path d="M20 34 Q24 30 28 34" stroke="#ec4899" stroke-width="2" fill="none"/><path d="M16 38 L20 34 L24 36" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>` },
-  { id: 'others',       label: 'Others',          color: '#6b7280', bg: '#f9fafb',
-    svg: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="8" r="5" fill="#6b7280"/><rect x="18" y="14" width="12" height="14" rx="4" fill="#6b7280" opacity="0.8"/><path d="M18 16 L8 22 M30 16 L40 22" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/><rect x="19" y="28" width="5" height="13" rx="2.5" fill="#6b7280" opacity="0.8"/><rect x="24" y="28" width="5" height="13" rx="2.5" fill="#6b7280" opacity="0.8"/></svg>` },
+  // ── T: steady ──
+  { m: 'T', q: "It does not matter how slowly you go as long as you do not stop.", a: "Confucius" },
+  { m: 'T', q: "A journey of a thousand miles begins with a single step.", a: "Lao Tzu" },
+  { m: 'T', q: "Slow and steady wins the race.", a: "Aesop" },
+  { m: 'T', q: "Little by little, one travels far.", a: "J.R.R. Tolkien" },
+  { m: 'T', q: "Discipline is the bridge between goals and accomplishment.", a: "Jim Rohn" },
+  { m: 'T', q: "Discipline equals freedom.", a: "Jocko Willink" },
+  { m: 'T', q: "Motivation is what gets you started. Habit is what keeps you going.", a: "Jim Ryun" },
+  { m: 'T', q: "Do what you can, with what you have, where you are.", a: "Theodore Roosevelt" },
+  { m: 'T', q: "The impediment to action advances action. What stands in the way becomes the way.", a: "Marcus Aurelius" },
+  { m: 'T', q: "No man is free who is not master of himself.", a: "Epictetus" },
+  { m: 'T', q: "He who has a why to live can bear almost any how.", a: "Friedrich Nietzsche" },
+  { m: 'T', q: "Fall seven times, stand up eight.", a: "Japanese proverb" },
+  { m: 'T', q: "Perseverance is not a long race; it is many short races one after the other.", a: "Walter Elliot" },
+  { m: 'T', q: "Success is the sum of small efforts, repeated day in and day out.", a: "Robert Collier" },
+  { m: 'T', q: "Life is like riding a bicycle. To keep your balance, you must keep moving.", a: "Albert Einstein" },
+  { m: 'T', q: "Alone we can do so little; together we can do so much.", a: "Helen Keller" },
+  { m: 'T', q: "Luck is what happens when preparation meets opportunity.", a: "Seneca" },
+  { m: 'T', q: "Nothing in life is to be feared, it is only to be understood.", a: "Marie Curie" },
+  { m: 'T', q: "Be like a postage stamp — stick to one thing until you get there.", a: "Josh Billings" },
+  { m: 'T', q: "You have the right to perform your actions, but you are not entitled to the fruits of your actions.", a: "Bhagavad Gita 2.47" },
+  { m: 'T', q: "Kal kare so aaj kar, aaj kare so ab. (What you plan for tomorrow, do today; what you plan for today, do now.)", a: "Kabir" },
+  { m: 'T', q: "Dheere dheere re mana, dheere sab kuch hoye. (Slowly, O mind, everything happens in its own time.)", a: "Kabir" },
+  { m: 'T', q: "The unexamined life is not worth living.", a: "Socrates" },
+  { m: 'T', q: "Know thyself.", a: "Inscription at the Temple of Apollo, Delphi" },
+  { m: 'T', q: "Rome wasn't built in a day.", a: "John Heywood" },
+  { m: 'T', q: "Adapt, improvise, overcome.", a: "Clint Eastwood, Heartbreak Ridge" },
+  { m: 'T', q: "Just keep swimming.", a: "Dory, Finding Nemo" },
+  { m: 'T', q: "Once you know what failure feels like, determination chases success.", a: "Kobe Bryant" },
+  { m: 'T', q: "You have brains in your head. You have feet in your shoes. You can steer yourself any direction you choose.", a: "Dr. Seuss" },
+  { m: 'T', q: "Tough times never last, but tough people do.", a: "Robert H. Schuller" },
+  { m: 'T', q: "Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, 'I will try again tomorrow.'", a: "Mary Anne Radmacher" },
+  { m: 'T', q: "A river cuts through rock not because of its power, but because of its persistence.", a: "Jim Watkins" },
+  { m: 'T', q: "Talent without working hard is nothing.", a: "Cristiano Ronaldo" },
+
+  // ── W: wake-up call ──
+  { m: 'W', q: "You could leave life right now. Let that determine what you do and say and think.", a: "Marcus Aurelius" },
+  { m: 'W', q: "Waste no more time arguing what a good man should be. Be one.", a: "Marcus Aurelius" },
+  { m: 'W', q: "How long are you going to wait before you demand the best for yourself?", a: "Epictetus" },
+  { m: 'W', q: "It is not that we have a short time to live, but that we waste much of it.", a: "Seneca" },
+  { m: 'W', q: "While we are postponing, life speeds by.", a: "Seneca" },
+  { m: 'W', q: "The best time to plant a tree was twenty years ago. The second best time is now.", a: "Chinese proverb" },
+  { m: 'W', q: "Don't wish it were easier. Wish you were better.", a: "Jim Rohn" },
+  { m: 'W', q: "Procrastination is the thief of time.", a: "Edward Young" },
+  { m: 'W', q: "Tomorrow is often the busiest day of the week.", a: "Spanish proverb" },
+  { m: 'W', q: "You may delay, but time will not.", a: "Benjamin Franklin" },
+  { m: 'W', q: "Rest at the end, not in the middle.", a: "Kobe Bryant" },
+  { m: 'W', q: "It ain't about how hard you hit. It's about how hard you can get hit and keep moving forward.", a: "Rocky Balboa, Rocky Balboa" },
+  { m: 'W', q: "Get busy living, or get busy dying.", a: "Andy Dufresne, The Shawshank Redemption" },
+  { m: 'W', q: "Haar kar jeetne wale ko baazigar kehte hain.", a: "Baazigar" },
+  { m: 'W', q: "Never give in — never, never, never.", a: "Winston Churchill" },
+  { m: 'W', q: "Never let the fear of striking out keep you from playing the game.", a: "Babe Ruth" },
+  { m: 'W', q: "I can accept failure, everyone fails at something. But I can't accept not trying.", a: "Michael Jordan" },
+  { m: 'W', q: "I've missed more than 9,000 shots in my career. I've lost almost 300 games. And that is why I succeed.", a: "Michael Jordan" },
+  { m: 'W', q: "What we fear doing most is usually what we most need to do.", a: "Tim Ferriss" },
+  { m: 'W', q: "Everything you've ever wanted is on the other side of fear.", a: "George Addair" },
+  { m: 'W', q: "Endure, my heart; you have suffered worse than this.", a: "Homer, The Odyssey" },
+  { m: 'W', q: "The struggle itself toward the heights is enough to fill a man's heart. One must imagine Sisyphus happy.", a: "Albert Camus" },
+  { m: 'W', q: "Elevate yourself through the power of your mind, for the mind can be the friend and also the enemy of the self.", a: "Bhagavad Gita 6.5" },
+  { m: 'W', q: "Before you start some work, ask yourself three questions: Why am I doing it? What might the results be? Will I be successful?", a: "Chanakya" },
+  { m: 'W', q: "I really think a champion is defined not by their wins but by how they can recover when they fall.", a: "Serena Williams" },
+  { m: 'W', q: "You may encounter many defeats, but you must not be defeated.", a: "Maya Angelou" },
+  { m: 'W', q: "Do not pray for an easy life, pray for the strength to endure a difficult one.", a: "Bruce Lee" },
+  { m: 'W', q: "Why do we fall? So we can learn to pick ourselves up.", a: "Alfred Pennyworth, Batman Begins" },
+  { m: 'W', q: "It's hard to beat a person who never gives up.", a: "Babe Ruth" },
+  { m: 'W', q: "That which does not kill us makes us stronger.", a: "Friedrich Nietzsche" },
+  { m: 'W', q: "Cowards die many times before their deaths; the valiant never taste of death but once.", a: "William Shakespeare, Julius Caesar" },
+  { m: 'W', q: "Everybody's got a plan until they get punched in the mouth.", a: "Mike Tyson" },
+
+  // ── F: funny / light ──
+  { m: 'F', q: "Everybody wants to be a bodybuilder, but nobody wants to lift no heavy-ass weights.", a: "Ronnie Coleman" },
+  { m: 'F', q: "Yeah buddy! Light weight!", a: "Ronnie Coleman" },
+  { m: 'F', q: "Whenever I feel the need to exercise, I lie down until the feeling passes.", a: "Robert M. Hutchins (attributed)" },
+  { m: 'F', q: "The only way to keep your health is to eat what you don't want, drink what you don't like, and do what you'd rather not.", a: "Mark Twain" },
+  { m: 'F', q: "I like long walks, especially when they are taken by people who annoy me.", a: "Fred Allen" },
+  { m: 'F', q: "I can resist everything except temptation.", a: "Oscar Wilde" },
+  { m: 'F', q: "I never worry about diet. The only carrots that interest me are the number you get in a diamond.", a: "Mae West" },
+  { m: 'F', q: "Kids, you tried your best and you failed miserably. The lesson is: never try.", a: "Homer Simpson, The Simpsons" },
+  { m: 'F', q: "Doughnuts. Is there anything they can't do?", a: "Homer Simpson, The Simpsons" },
+  { m: 'F', q: "Sometimes I'll start a sentence and I don't even know where it's going. I just hope I find it along the way.", a: "Michael Scott, The Office" },
+  { m: 'F', q: "Run, Forrest, run!", a: "Jenny, Forrest Gump" },
+  { m: 'F', q: "I'll be back.", a: "The Terminator" },
+  { m: 'F', q: "Hasta la vista, baby.", a: "The Terminator, Terminator 2" },
+  { m: 'F', q: "Why so serious?", a: "The Joker, The Dark Knight" },
+  { m: 'F', q: "Mogambo khush hua!", a: "Mogambo, Mr. India" },
+  { m: 'F', q: "Picture abhi baaki hai mere dost.", a: "Om Shanti Om" },
+  { m: 'F', q: "Kitne aadmi the?", a: "Gabbar Singh, Sholay" },
+  { m: 'F', q: "All is well.", a: "Rancho, 3 Idiots" },
+  { m: 'F', q: "I'm not overweight, I'm undertall.", a: "Garfield" },
+  { m: 'F', q: "I have not failed. I've just found 10,000 ways that won't work.", a: "Thomas Edison (attributed)" },
+  { m: 'F', q: "Nothing is impossible. The word itself says 'I'm possible!'", a: "Audrey Hepburn" },
+  { m: 'F', q: "Nobody can go back and start a new beginning, but anyone can start today and make a new ending.", a: "Maria Robinson" },
+  { m: 'F', q: "If you ever drop your keys into a river of molten lava, let 'em go, because man, they're gone.", a: "Jack Handey" },
+  { m: 'F', q: "Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.", a: "A.P.J. Abdul Kalam" },
+  // ── added: extended library (covers every day through Dec 31, 2026) ──
+  { m: 'S', q: "The harder the conflict, the more glorious the triumph.", a: "Thomas Paine" },
+  { m: 'S', q: "Energy and persistence conquer all things.", a: "Benjamin Franklin" },
+  { m: 'S', q: "Winning isn't everything, but wanting to win is.", a: "Vince Lombardi" },
+  { m: 'S', q: "The price of success is hard work, dedication to the job at hand, and the determination that whether we win or lose, we have applied the best of ourselves to the task at hand.", a: "Vince Lombardi" },
+  { m: 'S', q: "Perfection is not attainable, but if we chase perfection we can catch excellence.", a: "Vince Lombardi" },
+  { m: 'S', q: "It's not the size of the dog in the fight, it's the size of the fight in the dog.", a: "Mark Twain (attributed)" },
+  { m: 'S', q: "Some people want it to happen, some wish it would happen, others make it happen.", a: "Michael Jordan" },
+  { m: 'S', q: "The more difficult the victory, the greater the happiness in winning.", a: "Pelé" },
+  { m: 'S', q: "Everything is practice.", a: "Pelé" },
+  { m: 'S', q: "You can't put a limit on anything. The more you dream, the farther you get.", a: "Michael Phelps" },
+  { m: 'S', q: "Goals should never be easy, they should force you to work, even if they are uncomfortable at the time.", a: "Michael Phelps" },
+  { m: 'S', q: "It's not the will to win that matters — everyone has that. It's the will to prepare to win that matters.", a: "Paul 'Bear' Bryant" },
+  { m: 'S', q: "Champions aren't made in gyms. Champions are made from something they have deep inside them: a desire, a dream, a vision.", a: "Muhammad Ali" },
+  { m: 'S', q: "He who is not courageous enough to take risks will accomplish nothing in life.", a: "Muhammad Ali" },
+  { m: 'S', q: "The fight is won or lost far away from witnesses — behind the lines, in the gym, and out there on the road, long before I dance under those lights.", a: "Muhammad Ali" },
+  { m: 'S', q: "It's lack of faith that makes people afraid of meeting challenges, and I believed in myself.", a: "Muhammad Ali" },
+  { m: 'S', q: "The only place where success comes before work is in the dictionary.", a: "Vidal Sassoon" },
+  { m: 'S', q: "I'm not telling you it's going to be easy. I'm telling you it's going to be worth it.", a: "Art Williams" },
+  { m: 'S', q: "Success usually comes to those who are too busy to be looking for it.", a: "Henry David Thoreau" },
+  { m: 'S', q: "Whatever the mind of man can conceive and believe, it can achieve.", a: "Napoleon Hill" },
+  { m: 'S', q: "The way to get started is to quit talking and begin doing.", a: "Walt Disney" },
+  { m: 'S', q: "Aim for the moon. If you miss, you may hit a star.", a: "W. Clement Stone" },
+  { m: 'S', q: "Greatness is not in where we stand, but in what direction we are moving.", a: "Oliver Wendell Holmes Sr." },
+  { m: 'S', q: "Set your goals high, and don't stop till you get there.", a: "Bo Jackson" },
+  { m: 'S', q: "You have to fight to reach your dream. You have to sacrifice and work hard for it.", a: "Lionel Messi" },
+  { m: 'S', q: "I trained four years to run nine seconds.", a: "Usain Bolt (attributed)" },
+  { m: 'S', q: "Blood, sweat, and respect. First two you give. Last one you earn.", a: "Dwayne 'The Rock' Johnson" },
+  { m: 'S', q: "Failure is not an option. Everyone has to succeed.", a: "Arnold Schwarzenegger" },
+  { m: 'S', q: "Let me not pray to be sheltered from dangers, but to be fearless in facing them.", a: "Rabindranath Tagore" },
+  { m: 'S', q: "Take up one idea. Make that one idea your life — think of it, dream of it, live on that idea.", a: "Swami Vivekananda" },
+  { m: 'S', q: "All power is within you; you can do anything and everything.", a: "Swami Vivekananda" },
+  { m: 'S', q: "As soon as the fear approaches near, attack and destroy it.", a: "Chanakya (attributed)" },
+  { m: 'S', q: "First say to yourself what you would be; and then do what you have to do.", a: "Epictetus" },
+  { m: 'S', q: "Obstacles cannot crush me. Every obstacle yields to stern resolve.", a: "Leonardo da Vinci (attributed)" },
+  { m: 'S', q: "Give me a lever long enough and a fulcrum on which to place it, and I shall move the world.", a: "Archimedes" },
+  { m: 'S', q: "The present is theirs; the future, for which I really worked, is mine.", a: "Nikola Tesla" },
+  { m: 'S', q: "Imagination is more important than knowledge.", a: "Albert Einstein" },
+  { m: 'S', q: "What we do in life echoes in eternity.", a: "Maximus, Gladiator" },
+  { m: 'S', q: "Strength and honor.", a: "Maximus, Gladiator" },
+  { m: 'S', q: "I am the master of my fate, I am the captain of my soul.", a: "William Ernest Henley, Invictus" },
+  { m: 'S', q: "To strive, to seek, to find, and not to yield.", a: "Alfred, Lord Tennyson, Ulysses" },
+  { m: 'S', q: "If you can fill the unforgiving minute with sixty seconds' worth of distance run, yours is the Earth and everything that's in it.", a: "Rudyard Kipling, If—" },
+  { m: 'S', q: "Two roads diverged in a wood, and I — I took the one less traveled by, and that has made all the difference.", a: "Robert Frost" },
+  { m: 'S', q: "Sattar minute hain tumhare paas. (You have seventy minutes.)", a: "Kabir Khan, Chak De! India" },
+  { m: 'S', q: "Mujhe sirf ek mulk ka naam sunai deta hai… India. (I can hear the name of only one country… India.)", a: "Kabir Khan, Chak De! India" },
+  { m: 'S', q: "Mhari chhoriyan chhoron se kam hain ke? (Are our girls any less than boys?)", a: "Mahavir Singh Phogat, Dangal" },
+  { m: 'S', q: "Gold toh gold hota hai, chahe chhora laaye ya chhori. (Gold is gold, whether a boy brings it or a girl.)", a: "Mahavir Singh Phogat, Dangal" },
+  { m: 'S', q: "Bhaag Milkha, bhaag!", a: "Bhaag Milkha Bhaag" },
+  { m: 'S', q: "Raja ka beta raja nahi banega. Raja wahi banega jo haqdar hoga. (A king's son won't become king. Whoever deserves it will.)", a: "Super 30" },
+  { m: 'S', q: "Hum jahan khade ho jaate hain, line wahin se shuru hoti hai. (Wherever we stand, the line starts from there.)", a: "Kaalia" },
+  { m: 'S', q: "Whatever it takes.", a: "Avengers: Endgame" },
+  { m: 'S', q: "Sometimes you gotta run before you can walk.", a: "Tony Stark, Iron Man" },
+  { m: 'S', q: "Yogah karmasu kaushalam. (Yoga is excellence in action.)", a: "Bhagavad Gita 2.50" },
+  { m: 'S', q: "Ram kaaj keenhe binu mohi kahan bishram. (Until I finish the task, where is rest for me?)", a: "Hanuman, Ramcharitmanas" },
+  { m: 'S', q: "Yato dharmas tato jayah. (Where there is righteousness, there is victory.)", a: "Mahabharata" },
+  { m: 'S', q: "I see only the eye of the bird.", a: "Arjuna, Mahabharata" },
+  { m: 'S', q: "Per aspera ad astra. (Through hardships to the stars.)", a: "Latin motto" },
+  { m: 'S', q: "Carpe diem. Seize the day, boys. Make your lives extraordinary.", a: "John Keating, Dead Poets Society" },
+  { m: 'S', q: "It's not who I am underneath, but what I do that defines me.", a: "Batman, Batman Begins" },
+  { m: 'S', q: "Today I will do what others won't, so tomorrow I can accomplish what others can't.", a: "Jerry Rice" },
+  { m: 'S', q: "If you can't fly then run, if you can't run then walk, if you can't walk then crawl, but whatever you do you have to keep moving forward.", a: "Martin Luther King Jr." },
+  { m: 'S', q: "Stay hungry, stay foolish.", a: "Steve Jobs" },
+  { m: 'S', q: "The man who moves a mountain begins by carrying away small stones.", a: "Chinese proverb" },
+  { m: 'S', q: "The only way to do great work is to love what you do.", a: "Steve Jobs" },
+  { m: 'S', q: "Believe you can and you're halfway there.", a: "Theodore Roosevelt (attributed)" },
+  { m: 'T', q: "Even the smallest person can change the course of the future.", a: "Galadriel, The Fellowship of the Ring" },
+  { m: 'T', q: "All we have to decide is what to do with the time that is given us.", a: "Gandalf, The Fellowship of the Ring" },
+  { m: 'T', q: "It is our choices, Harry, that show what we truly are, far more than our abilities.", a: "Dumbledore, Harry Potter and the Chamber of Secrets" },
+  { m: 'T', q: "Happiness can be found even in the darkest of times, if one only remembers to turn on the light.", a: "Dumbledore, Harry Potter and the Prisoner of Azkaban" },
+  { m: 'T', q: "Difficulties strengthen the mind, as labor does the body.", a: "Seneca" },
+  { m: 'T', q: "We suffer more often in imagination than in reality.", a: "Seneca" },
+  { m: 'T', q: "If it is not right, do not do it; if it is not true, do not say it.", a: "Marcus Aurelius" },
+  { m: 'T', q: "The happiness of your life depends upon the quality of your thoughts.", a: "Marcus Aurelius (attributed)" },
+  { m: 'T', q: "It's not what happens to you, but how you react to it that matters.", a: "Epictetus" },
+  { m: 'T', q: "Don't explain your philosophy. Embody it.", a: "Epictetus (attributed)" },
+  { m: 'T', q: "The roots of education are bitter, but the fruit is sweet.", a: "Aristotle" },
+  { m: 'T', q: "No man ever steps in the same river twice.", a: "Heraclitus" },
+  { m: 'T', q: "Learning never exhausts the mind.", a: "Leonardo da Vinci" },
+  { m: 'T', q: "Ancora imparo. (I am still learning.)", a: "Michelangelo (attributed)" },
+  { m: 'T', q: "Measure what is measurable, and make measurable what is not so.", a: "Galileo Galilei (attributed)" },
+  { m: 'T', q: "If I have seen further, it is by standing on the shoulders of giants.", a: "Isaac Newton" },
+  { m: 'T', q: "Life is not easy for any of us. But what of that? We must have perseverance and above all confidence in ourselves.", a: "Marie Curie" },
+  { m: 'T', q: "Try not to become a man of success, but rather try to become a man of value.", a: "Albert Einstein" },
+  { m: 'T', q: "I have no special talents. I am only passionately curious.", a: "Albert Einstein" },
+  { m: 'T', q: "To improve is to change; to be perfect is to change often.", a: "Winston Churchill" },
+  { m: 'T', q: "I am a slow walker, but I never walk back.", a: "Abraham Lincoln (attributed)" },
+  { m: 'T', q: "Faith is taking the first step even when you don't see the whole staircase.", a: "Martin Luther King Jr. (attributed)" },
+  { m: 'T', q: "I never lose. I either win or learn.", a: "Nelson Mandela (attributed)" },
+  { m: 'T', q: "The future depends on what you do today.", a: "Mahatma Gandhi" },
+  { m: 'T', q: "Live as if you were to die tomorrow. Learn as if you were to live forever.", a: "Mahatma Gandhi (attributed)" },
+  { m: 'T', q: "You have to dream before your dreams can come true.", a: "A.P.J. Abdul Kalam" },
+  { m: 'T', q: "Excellence is a continuous process and not an accident.", a: "A.P.J. Abdul Kalam" },
+  { m: 'T', q: "You cannot believe in God until you believe in yourself.", a: "Swami Vivekananda" },
+  { m: 'T', q: "I like criticism. It makes you strong.", a: "LeBron James" },
+  { m: 'T', q: "The most important thing is to try and inspire people so that they can be great in whatever they want to do.", a: "Kobe Bryant" },
+  { m: 'T', q: "Discipline is doing what you hate to do, but nonetheless doing it like you love it.", a: "Mike Tyson" },
+  { m: 'T', q: "Success isn't always about greatness. It's about consistency. Consistent hard work leads to success. Greatness will come.", a: "Dwayne 'The Rock' Johnson" },
+  { m: 'T', q: "The worst thing I can be is the same as everybody else. I hate that.", a: "Arnold Schwarzenegger" },
+  { m: 'T', q: "Eighty percent of success is showing up.", a: "Woody Allen" },
+  { m: 'T', q: "We are all in the gutter, but some of us are looking at the stars.", a: "Oscar Wilde, Lady Windermere's Fan" },
+  { m: 'T', q: "Hope is a good thing, maybe the best of things, and no good thing ever dies.", a: "Andy Dufresne, The Shawshank Redemption" },
+  { m: 'T', q: "With great power comes great responsibility.", a: "Uncle Ben, Spider-Man" },
+  { m: 'T', q: "In times of crisis the wise build bridges while the foolish build barriers.", a: "T'Challa, Black Panther" },
+  { m: 'T', q: "Babumoshai, zindagi badi honi chahiye, lambi nahi. (Life should be big, not long.)", a: "Anand" },
+  { m: 'T', q: "Aham Brahmasmi. (I am Brahman — the infinite potential within.)", a: "Brihadaranyaka Upanishad" },
+  { m: 'T', q: "Asato ma sad gamaya, tamaso ma jyotir gamaya. (Lead me from untruth to truth, from darkness to light.)", a: "Brihadaranyaka Upanishad" },
+  { m: 'T', q: "If you lead your life the right way, the karma will take care of itself. The dreams will come to you.", a: "Randy Pausch, The Last Lecture" },
+  { m: 'T', q: "The two most important days in your life are the day you are born and the day you find out why.", a: "Mark Twain (attributed)" },
+  { m: 'T', q: "The secret of change is to focus all of your energy not on fighting the old, but on building the new.", a: "Dan Millman, Way of the Peaceful Warrior" },
+  { m: 'T', q: "The pessimist complains about the wind; the optimist expects it to change; the realist adjusts the sails.", a: "William Arthur Ward" },
+  { m: 'T', q: "The only real mistake is the one from which we learn nothing.", a: "Henry Ford (attributed)" },
+  { m: 'T', q: "Quality means doing it right when no one is looking.", a: "Henry Ford (attributed)" },
+  { m: 'T', q: "You don't learn to walk by following rules. You learn by doing, and by falling over.", a: "Richard Branson" },
+  { m: 'T', q: "I am a great believer in luck, and I find the harder I work, the more I have of it.", a: "Thomas Jefferson (attributed)" },
+  { m: 'T', q: "Kaizen. (Continuous improvement, a little every day.)", a: "Japanese philosophy" },
+  { m: 'T', q: "If you want to go fast, go alone. If you want to go far, go together.", a: "African proverb" },
+  { m: 'T', q: "He who has health has hope; and he who has hope has everything.", a: "Arabic proverb" },
+  { m: 'T', q: "This too shall pass.", a: "Persian adage" },
+  { m: 'T', q: "Dum spiro spero. (While I breathe, I hope.)", a: "Cicero (attributed)" },
+  { m: 'T', q: "You will go safest in the middle.", a: "Ovid, Metamorphoses" },
+  { m: 'T', q: "It ain't over till it's over.", a: "Yogi Berra" },
+  { m: 'T', q: "I start early, and I stay late, day after day, year after year. It took me seventeen years and 114 days to become an overnight success.", a: "Lionel Messi (attributed)" },
+  { m: 'T', q: "The greatest glory in living lies not in never falling, but in rising every time we fall.", a: "Nelson Mandela (attributed)" },
+  { m: 'T', q: "Experience is what you get when you didn't get what you wanted.", a: "Randy Pausch, The Last Lecture" },
+  { m: 'W', q: "Fear is the path to the dark side.", a: "Yoda, Star Wars: The Phantom Menace" },
+  { m: 'W', q: "The wound is the place where the Light enters you.", a: "Rumi" },
+  { m: 'W', q: "The best way out is always through.", a: "Robert Frost" },
+  { m: 'W', q: "Opportunity is missed by most people because it is dressed in overalls and looks like work.", a: "Thomas Edison" },
+  { m: 'W', q: "You can't cross the sea merely by standing and staring at the water.", a: "Rabindranath Tagore" },
+  { m: 'W', q: "The only thing we have to fear is fear itself.", a: "Franklin D. Roosevelt" },
+  { m: 'W', q: "If you're going through hell, keep going.", a: "Winston Churchill (attributed)" },
+  { m: 'W', q: "Failure will never overtake me if my determination to succeed is strong enough.", a: "A.P.J. Abdul Kalam" },
+  { m: 'W', q: "Obstacles don't have to stop you. If you run into a wall, don't turn around and give up. Figure out how to climb it, go through it, or work around it.", a: "Michael Jordan" },
+  { m: 'W', q: "Yesterday is history, tomorrow is a mystery, but today is a gift. That is why it is called the present.", a: "Master Oogway, Kung Fu Panda" },
+  { m: 'W', q: "Lost time is never found again.", a: "Benjamin Franklin" },
+  { m: 'W', q: "Dost thou love life? Then do not squander time, for that is the stuff life is made of.", a: "Benjamin Franklin" },
+  { m: 'W', q: "Don't be pushed around by the fears in your mind. Be led by the dreams in your heart.", a: "Roy T. Bennett" },
+  { m: 'W', q: "You don't have to be great to start, but you have to start to be great.", a: "Zig Ziglar" },
+  { m: 'W', q: "A year from now you may wish you had started today.", a: "Karen Lamb" },
+  { m: 'W', q: "Action is the foundational key to all success.", a: "Pablo Picasso" },
+  { m: 'W', q: "Inspiration exists, but it has to find you working.", a: "Pablo Picasso" },
+  { m: 'W', q: "He that is good for making excuses is seldom good for anything else.", a: "Benjamin Franklin" },
+  { m: 'W', q: "Nothing will work unless you do.", a: "Maya Angelou" },
+  { m: 'W', q: "The difference between a successful person and others is not a lack of strength, not a lack of knowledge, but rather a lack of will.", a: "Vince Lombardi" },
+  { m: 'W', q: "We must all suffer one of two things: the pain of discipline or the pain of regret.", a: "Jim Rohn (attributed)" },
+  { m: 'W', q: "Whether you think you can, or you think you can't, you're right.", a: "Henry Ford (attributed)" },
+  { m: 'W', q: "When everything seems to be going against you, remember that the airplane takes off against the wind, not with it.", a: "Henry Ford (attributed)" },
+  { m: 'W', q: "Failure is simply the opportunity to begin again, this time more intelligently.", a: "Henry Ford (attributed)" },
+  { m: 'W', q: "Do not be embarrassed by your failures, learn from them and start again.", a: "Richard Branson" },
+  { m: 'W', q: "Hardships often prepare ordinary people for an extraordinary destiny.", a: "C.S. Lewis" },
+  { m: 'W', q: "There is no education like adversity.", a: "Benjamin Disraeli" },
+  { m: 'W', q: "The gem cannot be polished without friction, nor man perfected without trials.", a: "Confucius (attributed)" },
+  { m: 'W', q: "The brick walls are there to give us a chance to show how badly we want something.", a: "Randy Pausch, The Last Lecture" },
+  { m: 'W', q: "Twenty years from now you will be more disappointed by the things you didn't do than by the ones you did do.", a: "H. Jackson Brown Jr." },
+  { m: 'W', q: "Courage is being scared to death but saddling up anyway.", a: "John Wayne" },
+  { m: 'W', q: "The night is darkest just before the dawn.", a: "Harvey Dent, The Dark Knight" },
+  { m: 'W', q: "Jo darr gaya, samjho woh mar gaya. (Whoever gets scared is as good as finished.)", a: "Gabbar Singh, Sholay" },
+  { m: 'W', q: "Smooth seas do not make skillful sailors.", a: "African proverb" },
+  { m: 'W', q: "Nil desperandum. (Never despair.)", a: "Horace" },
+  { m: 'W', q: "If you spend too much time thinking about a thing, you'll never get it done.", a: "Bruce Lee" },
+  { m: 'W', q: "A goal without a plan is just a wish.", a: "Antoine de Saint-Exupéry (attributed)" },
+  { m: 'W', q: "Act as if what you do makes a difference. It does.", a: "William James" },
+  { m: 'W', q: "The time is always right to do what is right.", a: "Martin Luther King Jr." },
+  { m: 'W', q: "Never confuse a single defeat with a final defeat.", a: "F. Scott Fitzgerald" },
+  { m: 'W', q: "Your time is limited, so don't waste it living someone else's life.", a: "Steve Jobs" },
+  { m: 'W', q: "I'm not afraid of storms, for I'm learning how to sail my ship.", a: "Louisa May Alcott, Little Women" },
+  { m: 'W', q: "Either you run the day or the day runs you.", a: "Jim Rohn" },
+  { m: 'W', q: "Do something today that your future self will thank you for.", a: "Sean Patrick Flanery" },
+  { m: 'W', q: "If it doesn't challenge you, it won't change you.", a: "Fred DeVito" },
+  { m: 'W', q: "Our lives begin to end the day we become silent about things that matter.", a: "Martin Luther King Jr." },
+  { m: 'W', q: "The man who does not read good books has no advantage over the man who cannot read them.", a: "Mark Twain (attributed)" },
+  { m: 'F', q: "This is Sparta!", a: "Leonidas, 300" },
+  { m: 'F', q: "I'm the king of the world!", a: "Jack Dawson, Titanic" },
+  { m: 'F', q: "You can't handle the truth!", a: "Col. Jessup, A Few Good Men" },
+  { m: 'F', q: "May the Force be with you.", a: "Star Wars" },
+  { m: 'F', q: "I am Groot.", a: "Groot, Guardians of the Galaxy" },
+  { m: 'F', q: "I am inevitable.", a: "Thanos, Avengers: Endgame" },
+  { m: 'F', q: "I can do this all day.", a: "Steve Rogers, Captain America: The First Avenger" },
+  { m: 'F', q: "I am Iron Man.", a: "Tony Stark, Avengers: Endgame" },
+  { m: 'F', q: "Avengers, assemble!", a: "Captain America, The Avengers" },
+  { m: 'F', q: "Wakanda forever!", a: "Black Panther" },
+  { m: 'F', q: "I feel the need — the need for speed!", a: "Maverick and Goose, Top Gun" },
+  { m: 'F', q: "Life moves pretty fast. If you don't stop and look around once in a while, you could miss it.", a: "Ferris Bueller, Ferris Bueller's Day Off" },
+  { m: 'F', q: "Roads? Where we're going, we don't need roads.", a: "Doc Brown, Back to the Future" },
+  { m: 'F', q: "Great Scott!", a: "Doc Brown, Back to the Future" },
+  { m: 'F', q: "Bond. James Bond.", a: "James Bond" },
+  { m: 'F', q: "Shaken, not stirred.", a: "James Bond" },
+  { m: 'F', q: "There's no place like home.", a: "Dorothy, The Wizard of Oz" },
+  { m: 'F', q: "Show me the money!", a: "Rod Tidwell, Jerry Maguire" },
+  { m: 'F', q: "I see dead people.", a: "Cole Sear, The Sixth Sense" },
+  { m: 'F', q: "My precious.", a: "Gollum, The Lord of the Rings" },
+  { m: 'F', q: "One does not simply walk into Mordor.", a: "Boromir, The Fellowship of the Ring" },
+  { m: 'F', q: "You shall not pass!", a: "Gandalf, The Fellowship of the Ring" },
+  { m: 'F', q: "I volunteer as tribute!", a: "Katniss Everdeen, The Hunger Games" },
+  { m: 'F', q: "Winter is coming.", a: "House Stark, Game of Thrones" },
+  { m: 'F', q: "That's what she said.", a: "Michael Scott, The Office" },
+  { m: 'F', q: "Bazinga!", a: "Sheldon Cooper, The Big Bang Theory" },
+  { m: 'F', q: "How you doin'?", a: "Joey Tribbiani, Friends" },
+  { m: 'F', q: "We were on a break!", a: "Ross Geller, Friends" },
+  { m: 'F', q: "Legen — wait for it — dary!", a: "Barney Stinson, How I Met Your Mother" },
+  { m: 'F', q: "Suit up!", a: "Barney Stinson, How I Met Your Mother" },
+  { m: 'F', q: "No soup for you!", a: "The Soup Nazi, Seinfeld" },
+  { m: 'F', q: "D'oh!", a: "Homer Simpson, The Simpsons" },
+  { m: 'F', q: "Eat my shorts!", a: "Bart Simpson, The Simpsons" },
+  { m: 'F', q: "I'm in a glass case of emotion!", a: "Ron Burgundy, Anchorman" },
+  { m: 'F', q: "Stay classy.", a: "Ron Burgundy, Anchorman" },
+  { m: 'F', q: "Yeah, baby!", a: "Austin Powers" },
+  { m: 'F', q: "Say hello to my little friend!", a: "Tony Montana, Scarface" },
+  { m: 'F', q: "I'm gonna make him an offer he can't refuse.", a: "Vito Corleone, The Godfather" },
+  { m: 'F', q: "Houston, we have a problem.", a: "Apollo 13" },
+  { m: 'F', q: "E.T. phone home.", a: "E.T. the Extra-Terrestrial" },
+  { m: 'F', q: "Hakuna Matata. (No worries.)", a: "The Lion King" },
+  { m: 'F', q: "Fish are friends, not food.", a: "Bruce, Finding Nemo" },
+  { m: 'F', q: "Ogres are like onions.", a: "Shrek, Shrek" },
+  { m: 'F', q: "Pushpa naam sunke flower samjhe kya? Fire hai main! (You heard the name Pushpa and thought flower? I'm fire!)", a: "Pushpa: The Rise" },
+  { m: 'F', q: "Don ko pakadna mushkil hi nahi, namumkin hai. (Catching Don isn't just hard, it's impossible.)", a: "Don" },
+  { m: 'F', q: "Mere paas maa hai. (I have mother.)", a: "Deewar" },
+  { m: 'F', q: "Ek baar jo maine commitment kar di, uske baad toh main apne aap ki bhi nahi sunta. (Once I've made a commitment, I don't even listen to myself.)", a: "Wanted" },
+  { m: 'F', q: "Ek chutki sindoor ki keemat tum kya jaano, Ramesh Babu?", a: "Om Shanti Om" },
+  { m: 'F', q: "Don't underestimate the power of a common man.", a: "Chennai Express" },
+  { m: 'F', q: "Thappad se darr nahi lagta sahab, pyaar se lagta hai. (A slap doesn't scare me, sir. Love does.)", a: "Dabangg" },
+  { m: 'F', q: "Control Uday, control.", a: "Welcome" },
+  { m: 'F', q: "Ye Baburao ka style hai!", a: "Phir Hera Pheri" },
+  { m: 'F', q: "25 din mein paisa double!", a: "Phir Hera Pheri" },
+  { m: 'F', q: "Mere Karan Arjun aayenge. (My Karan and Arjun will come.)", a: "Karan Arjun" },
+  { m: 'F', q: "Basanti, in kutton ke saamne mat naachna.", a: "Veeru, Sholay" },
+  { m: 'F', q: "I really didn't say everything I said.", a: "Yogi Berra" },
+  { m: 'F', q: "When you come to a fork in the road, take it.", a: "Yogi Berra" },
+  { m: 'F', q: "You can observe a lot by watching.", a: "Yogi Berra" },
+  { m: 'F', q: "Ninety percent of the game is half mental.", a: "Yogi Berra" },
+  { m: 'F', q: "Get to the choppa!", a: "Dutch, Predator" },
+  { m: 'F', q: "Frankly, my dear, I don't give a damn.", a: "Rhett Butler, Gone with the Wind" },
+  { m: 'F', q: "The Dude abides.", a: "The Dude, The Big Lebowski" },
+  { m: 'F', q: "Yo, Adrian!", a: "Rocky Balboa, Rocky" },
+  { m: 'F', q: "The reports of my death are greatly exaggerated.", a: "Mark Twain" },
+  { m: 'F', q: "Age is a case of mind over matter. If you don't mind, it don't matter.", a: "Satchel Paige" },
+  { m: 'F', q: "Don't look back. Something might be gaining on you.", a: "Satchel Paige" },
+  { m: 'F', q: "I have nothing to declare except my genius.", a: "Oscar Wilde" },
+  { m: 'F', q: "I find television very educational. Every time someone turns it on, I go into the other room and read a book.", a: "Groucho Marx" },
+  { m: 'F', q: "Outside of a dog, a book is man's best friend. Inside of a dog it's too dark to read.", a: "Groucho Marx" },
+  { m: 'F', q: "Two things are infinite: the universe and human stupidity; and I'm not sure about the universe.", a: "Albert Einstein (attributed)" },
+  { m: 'F', q: "Don't Panic.", a: "The Hitchhiker's Guide to the Galaxy" },
+  { m: 'F', q: "I love deadlines. I love the whooshing noise they make as they go by.", a: "Douglas Adams" },
+  { m: 'F', q: "I haven't slept for ten days, because that would be too long.", a: "Mitch Hedberg" },
+  { m: 'F', q: "I intend to live forever. So far, so good.", a: "Steven Wright" },
+  { m: 'F', q: "If at first you don't succeed, then skydiving definitely isn't for you.", a: "Steven Wright" },
+  { m: 'F', q: "Start every day off with a smile and get it over with.", a: "W.C. Fields" },
+  { m: 'F', q: "Life is like a box of chocolates; you never know what you're gonna get.", a: "Forrest Gump" },
+  { m: 'F', q: "Stupid is as stupid does.", a: "Forrest Gump" },
+  { m: 'F', q: "Keep calm and carry on.", a: "British government poster, 1939" },
+  { m: 'F', q: "Come with me if you want to live.", a: "Kyle Reese, The Terminator" },
+  { m: 'F', q: "I am an optimist. It does not seem too much use being anything else.", a: "Winston Churchill" },
 ];
 
-const PR_DEFAULTS = [
-  // Chest
-  // Chest
-  { name: 'Flat Bench Press',       unit: 'kg',   bodyPart: 'chest'       },
-  { name: 'Push-ups',               unit: 'reps', bodyPart: 'chest'       },
-  // Back
-  { name: 'Regular Deadlift',       unit: 'kg',   bodyPart: 'back'        },
-  { name: 'Pull-ups',               unit: 'reps', bodyPart: 'back'        },
-  // Legs
-  { name: 'Barbell Squats',         unit: 'kg',   bodyPart: 'legs'        },
-  { name: 'Leg Press',              unit: 'kg',   bodyPart: 'legs'        },
-  // Shoulders
-  { name: 'Shoulder Press',         unit: 'kg',   bodyPart: 'shoulders'   },
-  { name: 'Lateral Raise',          unit: 'kg',   bodyPart: 'shoulders'   },
-  // Arms
-  { name: 'Preacher Curl (Rod)',     unit: 'kg',   bodyPart: 'arms'        },
-  { name: 'Tricep Rope Pushdown',   unit: 'kg',   bodyPart: 'arms'        },
-  // Core & Cardio
-  { name: 'Plank',                  unit: 'sec',  bodyPart: 'core_cardio' },
-  { name: 'Running 5K',             unit: 'min',  bodyPart: 'core_cardio' },
-];
+const QUOTE_MOODS = {
+  S: { label: '🔥 On fire',        color: '#10b981' },
+  T: { label: '🧭 Steady',         color: '#6366f1' },
+  W: { label: '⚡ Wake-up call',   color: '#ef4444' },
+  F: { label: '😄 Light moment',   color: '#f59e0b' },
+};
+const QUOTE_ANCHOR = '2026-09-21';
 
-function getPRBook() {
-  if (!appData._prBook) appData._prBook = {};
-  // Key renames — must run before PR_DEFAULTS seeds new entries
-  if (appData._prBook['Bicep Curl']) {
-    appData._prBook['Preacher Curl (Rod)'] = appData._prBook['Bicep Curl'];
-    delete appData._prBook['Bicep Curl'];
-    saveData();
+function quoteHash(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) {
+    h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
   }
-  PR_DEFAULTS.forEach(e => {
-    if (!appData._prBook[e.name]) appData._prBook[e.name] = { unit: e.unit, bodyPart: e.bodyPart, logs: [] };
-    if (!appData._prBook[e.name].bodyPart) appData._prBook[e.name].bodyPart = e.bodyPart;
+  return h >>> 0;
+}
+
+function quoteRng(seedStr) {
+  let a = quoteHash(seedStr);
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shiftDateStr(dateStr, days) {
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setDate(d.getDate() + days);
+  return localDateStr(d);
+}
+
+// Performance over the 7 days ending the day before `dateStr`.
+function quoteWeekStats(username, dateStr) {
+  const log = getUserLog(username);
+  const end = shiftDateStr(dateStr, -1);
+  const dates = getDateRange(shiftDateStr(end, -6), end).filter(d => d >= START_DATE);
+  const s = { days: dates.length, gym: 0, good: 0, bad: 0, missed: 0, productive: 0, score: 0 };
+  dates.forEach(d => {
+    const e = log[d];
+    const r = calcDayScore(e, username, d);
+    if (r) s.score += r.score;
+    if (r && r.missed) s.missed++;
+    if (r && r.cleanSheet) s.good++;
+    if (e) {
+      if (e.gym) s.gym++;
+      if (e.productive === true) s.productive++;
+      s.bad += (e.badHabits || []).length;
+    }
   });
-  const migrate = { core: 'core_cardio', cardio: 'core_cardio', fullbody: 'others' };
-  Object.keys(appData._prBook).forEach(k => {
-    if (!Array.isArray(appData._prBook[k].logs)) appData._prBook[k].logs = [];
-    const bp = appData._prBook[k].bodyPart;
-    if (!bp || migrate[bp]) appData._prBook[k].bodyPart = migrate[bp] || 'others';
-  });
-  return appData._prBook;
+  return s;
 }
 
-function prExerciseList() {
-  return Object.keys(getPRBook());
+function quoteMoodFor(s) {
+  if (s.missed >= 2 || s.bad >= 5 || (s.days >= 5 && s.gym <= 1)) return 'W';
+  if (s.gym >= 5 && s.bad <= 1 && s.missed === 0) return 'S';
+  return 'T';
 }
 
-function getUserBestPR(exercise, username) {
-  const logs = getPRBook()[exercise]?.logs || [];
-  const userLogs = logs.filter(l => l.username === username);
-  if (!userLogs.length) return null;
-  const unit = getPRBook()[exercise].unit;
-  const timeBased = unit === 'min' || unit === 'sec';
-  return userLogs.reduce((best, l) =>
-    timeBased ? (l.value < best.value ? l : best) : (l.value > best.value ? l : best)
-  );
+// Mostly the fitting mood, sometimes a neighbouring mood or a funny one.
+function quotePickMood(primary, rand) {
+  const r = rand();
+  if (r < 0.15) return 'F';
+  if (r < 0.35) return primary === 'S' ? 'T' : primary === 'W' ? 'T' : (rand() < 0.5 ? 'S' : 'W');
+  return primary;
 }
 
-function getBodyPartMeta(id) {
-  return PR_BODY_PARTS.find(b => b.id === id) || PR_BODY_PARTS.find(b => b.id === 'fullbody');
+// Deterministic per (user, date). Replays every day from a fixed anchor so that
+// no quote is ever shown twice to anyone (and the bros never share one) until
+// the whole library has been used. After that, the least recently used quotes
+// come back around (remix).
+const QUOTE_FALLBACK = { S: ['S', 'T', 'F', 'W'], T: ['T', 'S', 'W', 'F'], W: ['W', 'T', 'F', 'S'], F: ['F', 'T', 'S', 'W'] };
+
+function getQuotesForDate(dateStr) {
+  const users = USERS.map(u => u.username);
+  const used = {};
+  users.forEach(u => { used[u] = []; });
+  const everShown = new Set();
+  let todays = {};
+
+  const replayDates = getDateRange(dateStr < QUOTE_ANCHOR ? dateStr : QUOTE_ANCHOR, dateStr);
+  for (const d of replayDates) {
+    const takenToday = new Set();
+    todays = {};
+    users.forEach(u => {
+      const stats = quoteWeekStats(u, d);
+      const primary = quoteMoodFor(stats);
+      const rand = quoteRng(u + '|' + d);
+      const mood = quotePickMood(primary, rand);
+      let pool = [];
+      for (const mm of QUOTE_FALLBACK[mood]) {
+        pool = QUOTES.map((_, i) => i).filter(i => QUOTES[i].m === mm && !everShown.has(i) && !takenToday.has(i));
+        if (pool.length) break;
+      }
+      if (!pool.length) {
+        // Library exhausted for this person: reuse the least recently used quotes.
+        const lastUse = {};
+        used[u].forEach((i, n) => { lastUse[i] = n; });
+        const cands = QUOTES.map((_, i) => i).filter(i => !takenToday.has(i));
+        const oldest = Math.min(...cands.map(i => lastUse[i] === undefined ? -1 : lastUse[i]));
+        pool = cands.filter(i => (lastUse[i] === undefined ? -1 : lastUse[i]) === oldest);
+      }
+      const idx = pool[Math.floor(rand() * pool.length)];
+      takenToday.add(idx);
+      everShown.add(idx);
+      used[u].push(idx);
+      todays[u] = { idx, mood: QUOTES[idx].m, primary, stats };
+    });
+  }
+  return todays;
 }
 
-let prState = { logForm: null, showAdd: false, search: '', bodyFilter: 'all', expandedCard: null, historyOpen: {}, newUnitType: 'weight', newTimeUnit: 'sec', newName: '' };
+function quoteEsc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 
-function renderPRBook() {
-  const el = document.getElementById('prbookArea');
+function quoteStatsLine(s) {
+  const parts = [`🏋️ ${s.gym} gym`, `⭐ ${s.good} good`];
+  parts.push(s.bad === 0 ? '🌿 no bad habits' : `💀 ${s.bad} bad habit${s.bad > 1 ? 's' : ''}`);
+  if (s.missed > 0) parts.push(`⏰ ${s.missed} missed log${s.missed > 1 ? 's' : ''}`);
+  return parts.join(' · ');
+}
+
+function renderQuoteBook() {
+  const el = document.getElementById('quotebookArea');
   if (!el) return;
-  const book = getPRBook();
-
-  let exercises = prExerciseList();
-  if (prState.search) {
-    const q = prState.search.toLowerCase();
-    exercises = exercises.filter(n => n.toLowerCase().includes(q));
-  }
-  if (prState.bodyFilter && prState.bodyFilter !== 'all') {
-    exercises = exercises.filter(n => book[n].bodyPart === prState.bodyFilter);
-  }
-
-  const filterChips = [{ id: 'all', label: 'All', color: '#374151', bg: '#f3f4f6' }, ...PR_BODY_PARTS].map(item => {
-    const active = prState.bodyFilter === item.id;
-    return `<button onclick="prState.bodyFilter='${item.id}';renderPRBook();"
-      style="flex-shrink:0;padding:6px 12px;border-radius:20px;border:none;font-size:12px;font-weight:700;cursor:pointer;
-        background:${active ? item.color : item.bg};color:${active ? '#fff' : item.color};">
-      ${item.label}
-    </button>`;
-  }).join('');
-
-  const addFormHTML = prState.showAdd ? `
-    <div style="background:var(--surface);border-radius:16px;padding:18px;border:2px solid var(--accent3);margin-bottom:12px;">
-      <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:14px;">➕ New Exercise</div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div style="position:relative;">
-          <input id="prNewName" type="text" placeholder="Exercise name (e.g. Bicep Curl)"
-            value="${prState.newName}"
-            oninput="prState.newName=this.value;prUpdateSuggestions();"
-            autocomplete="off"
-            style="background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-size:14px;outline:none;width:100%;box-sizing:border-box;" />
-          <div id="prSuggestions"></div>
-        </div>
-        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;">Measured by</div>
-        <div style="display:flex;gap:8px;">
-          ${[{t:'weight',label:'⚖️ Weight',hint:'kg'},{t:'time',label:'⏱ Time',hint:'sec/min'},{t:'count',label:'🔢 Count',hint:'reps'}].map(o=>`
-            <button onclick="prState.newUnitType='${o.t}';renderPRBook();"
-              style="flex:1;padding:9px 4px;border-radius:10px;border:2px solid ${prState.newUnitType===o.t?'var(--accent3)':'var(--border)'};
-                background:${prState.newUnitType===o.t?'#f5f3ff':'var(--bg)'};color:${prState.newUnitType===o.t?'var(--accent3)':'var(--muted)'};
-                font-size:12px;font-weight:700;cursor:pointer;text-align:center;line-height:1.4;">
-              ${o.label}<br><span style="font-size:10px;font-weight:400;">${o.hint}</span>
-            </button>`).join('')}
-        </div>
-        ${prState.newUnitType==='time' ? `
-        <div style="display:flex;gap:8px;margin-top:-2px;">
-          ${[{u:'sec',label:'Seconds'},{u:'min',label:'Minutes'}].map(o=>`
-            <button onclick="prState.newTimeUnit='${o.u}';renderPRBook();"
-              style="flex:1;padding:7px;border-radius:8px;border:1.5px solid ${prState.newTimeUnit===o.u?'var(--accent3)':'var(--border)'};
-                background:${prState.newTimeUnit===o.u?'#f5f3ff':'var(--bg)'};color:${prState.newTimeUnit===o.u?'var(--accent3)':'var(--muted)'};
-                font-size:12px;font-weight:600;cursor:pointer;">
-              ${o.label}
-            </button>`).join('')}
-        </div>` : ''}
-        <input type="hidden" id="prNewUnit" value="${prState.newUnitType==='weight'?'kg':prState.newUnitType==='count'?'reps':prState.newTimeUnit}" />
-        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;margin-top:2px;">Which body part?</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          ${PR_BODY_PARTS.map(b => `
-            <label style="cursor:pointer;">
-              <input type="radio" name="prNewBodyPart" value="${b.id}" ${b.id === 'chest' ? 'checked' : ''} style="display:none;"
-                onchange="document.querySelectorAll('.bp-btn').forEach(el=>el.style.background=el.dataset.bg);document.querySelectorAll('.bp-btn').forEach(el=>el.style.color=el.dataset.color);this.parentElement.querySelector('.bp-btn').style.background=this.parentElement.querySelector('.bp-btn').dataset.color;this.parentElement.querySelector('.bp-btn').style.color='#fff';" />
-              <div class="bp-btn" data-color="${b.color}" data-bg="${b.bg}"
-                style="padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;background:${b.bg};color:${b.color};border:none;transition:all 0.15s;">
-                ${b.label}
-              </div>
-            </label>`).join('')}
-        </div>
-        <div style="display:flex;gap:8px;margin-top:4px;">
-          <button onclick="submitNewExercise()"
-            style="flex:1;background:var(--accent3);border:none;border-radius:10px;padding:11px;font-weight:700;color:#fff;cursor:pointer;font-size:14px;">Add Exercise</button>
-          <button onclick="prState.showAdd=false;prState.newName='';renderPRBook();"
-            style="flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:11px;font-weight:600;color:var(--muted);cursor:pointer;font-size:14px;">Cancel</button>
-        </div>
-      </div>
-    </div>` : '';
-
-  const cardsHTML = exercises.length === 0
-    ? `<div style="text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;">No exercises found</div>`
-    : `<div style="display:flex;flex-direction:column;gap:6px;">
-        ${exercises.map(name => {
-          const ex = book[name];
-          const timeBased = ex.unit === 'min' || ex.unit === 'sec';
-          const isExpanded = prState.expandedCard === name;
-          const isLogOpen = prState.logForm === name;
-          const bp = getBodyPartMeta(ex.bodyPart);
-
-          // Find leader PR
-          let leader = null, leaderUser = null;
-          USERS.forEach(u => {
-            const best = getUserBestPR(name, u.username);
-            if (best) {
-              if (!leader) { leader = best; leaderUser = u; }
-              else {
-                const better = timeBased ? best.value < leader.value : best.value > leader.value;
-                if (better) { leader = best; leaderUser = u; }
-              }
-            }
-          });
-
-          const myBest = getUserBestPR(name, currentUser);
-
-          const expandedHTML = isExpanded ? `
-            <div style="padding:10px 12px 12px;border-top:1px solid var(--border);">
-              <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px;">
-                ${USERS.map(u => {
-                  const best = getUserBestPR(name, u.username);
-                  const allLogs = (ex.logs || []).filter(l => l.username === u.username)
-                    .sort((a, b) => b.date.localeCompare(a.date));
-                  const histKey = name + '__' + u.username;
-                  const histOpen = prState.historyOpen[histKey];
-                  const histHTML = histOpen && allLogs.length > 0 ? `
-                    <div style="margin:4px 0 4px 30px;background:var(--bg);border-radius:8px;padding:6px 8px;">
-                      ${allLogs.map((l, i) => `
-                        <div style="display:flex;align-items:center;gap:6px;padding:3px 0;${i < allLogs.length-1 ? 'border-bottom:1px solid var(--border);' : ''}">
-                          <div style="font-size:12px;font-weight:800;color:${bp.color};min-width:44px;">${l.value} <span style="font-size:10px;font-weight:400;color:var(--muted);">${ex.unit}</span></div>
-                          <div style="font-size:10px;color:var(--muted);flex:1;">${l.date}</div>
-                          ${l.note ? `<div style="font-size:10px;color:var(--muted);font-style:italic;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.note}</div>` : ''}
-                        </div>`).join('')}
-                    </div>` : '';
-                  return `
-                    <div>
-                      <div style="display:flex;align-items:center;gap:8px;padding:4px 0;${allLogs.length > 0 ? 'cursor:pointer;' : ''}"
-                        onclick="${allLogs.length > 0 ? `prState.historyOpen['${histKey}']=!prState.historyOpen['${histKey}'];renderPRBook();` : ''}">
-                        <div style="width:24px;height:24px;border-radius:50%;background:${u.color};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;">${getInitial(u.username)}</div>
-                        <div style="flex:1;font-size:13px;font-weight:600;color:var(--text);">${u.username}</div>
-                        ${best
-                          ? `<div style="font-size:14px;font-weight:800;color:${bp.color};">${best.value}<span style="font-size:11px;color:var(--muted);font-weight:400;"> ${ex.unit}</span></div>
-                             ${allLogs.length > 1 ? `<div style="font-size:10px;color:var(--muted);margin-left:4px;">${histOpen ? '▲' : '▼'}</div>` : ''}`
-                          : `<div style="font-size:11px;color:var(--muted);font-style:italic;">—</div>`}
-                      </div>
-                      ${histHTML}
-                    </div>`;
-                }).join('')}
-              </div>
-              ${isLogOpen ? `
-                <div style="background:var(--bg);border-radius:10px;padding:10px;border:1.5px solid ${bp.color}30;">
-                  <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">
-                    ${myBest ? `Your best: <strong style="color:${bp.color}">${myBest.value} ${ex.unit}</strong>` : 'No PR yet — set one!'}
-                    ${timeBased ? ' · lower is better' : ''}
-                  </div>
-                  <input id="prValueInput" type="number" step="0.1" min="0" placeholder="${ex.unit}" inputmode="decimal"
-                    style="width:100%;box-sizing:border-box;background:var(--surface);border:1.5px solid ${bp.color};border-radius:8px;padding:8px 10px;color:var(--text);font-size:16px;font-weight:800;outline:none;margin-bottom:8px;" />
-                  <div style="display:flex;gap:6px;">
-                    <button onclick="submitPR('${name}')"
-                      style="flex:1;background:${bp.color};border:none;border-radius:8px;padding:9px;font-weight:700;color:#fff;cursor:pointer;font-size:13px;">🏆 Save PR</button>
-                    <button onclick="prState.logForm=null;renderPRBook();"
-                      style="flex:1;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:9px;font-weight:600;color:var(--muted);cursor:pointer;font-size:12px;">Cancel</button>
-                  </div>
-                </div>` : `
-                <button onclick="prState.logForm='${name}';renderPRBook();"
-                  style="width:100%;background:${bp.color};border:none;border-radius:8px;padding:9px;font-weight:700;color:#fff;cursor:pointer;font-size:13px;">+ Log PR</button>`}
-            </div>` : '';
-
-          return `<div onclick="if(event.target.tagName!=='BUTTON'&&event.target.tagName!=='INPUT'){prState.expandedCard=prState.expandedCard==='${name}'?null:'${name}';if(prState.expandedCard!=='${name}')prState.logForm=null;renderPRBook();}"
-            style="background:var(--surface);border-radius:14px;cursor:pointer;border:1.5px solid ${isExpanded ? bp.color+'50' : 'var(--border)'};overflow:hidden;transition:border 0.15s;">
-            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;">
-              <div style="width:36px;height:36px;border-radius:10px;background:${bp.bg};flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px;box-sizing:border-box;">
-                ${bp.svg}
-              </div>
-              <div style="flex:1;min-width:0;">
-                <div style="font-size:14px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${name}</div>
-                <div style="display:inline-block;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700;background:${bp.bg};color:${bp.color};">${bp.label}</div>
-              </div>
-              <div style="text-align:right;flex-shrink:0;">
-                ${leader
-                  ? `<div style="display:flex;align-items:center;gap:4px;justify-content:flex-end;">
-                      <div style="width:18px;height:18px;border-radius:50%;background:${leaderUser.color};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;">${getInitial(leaderUser.username)}</div>
-                      <div style="font-size:16px;font-weight:900;color:${bp.color};line-height:1;">${leader.value}</div>
-                      <div style="font-size:10px;color:var(--muted);">${ex.unit}</div>
-                    </div>`
-                  : `<div style="font-size:11px;color:var(--muted);font-style:italic;">No PR</div>`}
-                <div style="font-size:10px;color:var(--muted);text-align:right;margin-top:1px;">${isExpanded ? '▲' : '▼'}</div>
-              </div>
-            </div>
-            ${expandedHTML}
-          </div>`;
-        }).join('')}
-      </div>`;
-
+  const today = todayStr();
+  const picks = getQuotesForDate(today);
 
   el.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-      <div>
-        <div style="font-size:18px;font-weight:900;color:var(--text);">💪 PR Book</div>
-        <div style="font-size:11px;color:var(--muted);">Beat your best to log a new PR</div>
-        <div style="font-size:11px;color:var(--accent3);margin-top:2px;font-weight:600;">PR = max weight you can lift for min 4 reps</div>
+    <div class="card" style="padding-bottom:6px;">
+      <div class="card-title" style="margin-bottom:6px;">💬 Quote Book</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px;">
+        One quote a day for each bro, picked from their last 7 days. Fresh tomorrow.
       </div>
-      <button onclick="prState.showAdd=!prState.showAdd;renderPRBook();"
-        style="background:${prState.showAdd ? 'var(--border)' : 'var(--accent3)'};border:none;border-radius:10px;padding:8px 14px;font-weight:700;color:${prState.showAdd ? 'var(--muted)' : '#fff'};cursor:pointer;font-size:13px;">
-        ${prState.showAdd ? '✕ Cancel' : '➕ Add'}
-      </button>
     </div>
-    ${addFormHTML}
-    <div style="position:relative;margin-bottom:12px;">
-      <input type="text" id="prSearchInput" placeholder="🔍  Search exercises..." value="${prState.search}"
-        oninput="prState.search=this.value;renderPRBookCards();"
-        style="width:100%;box-sizing:border-box;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:10px 14px;color:var(--text);font-size:14px;outline:none;" />
-    </div>
-    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;scrollbar-width:none;">
-      ${filterChips}
-    </div>
-    <div id="prCardsContainer">${cardsHTML}</div>`;
-}
-
-function renderPRBookCards() {
-  const book = getPRBook();
-  let exercises = prExerciseList();
-  if (prState.search) {
-    const q = prState.search.toLowerCase();
-    exercises = exercises.filter(n => n.toLowerCase().includes(q));
-  }
-  if (prState.bodyFilter && prState.bodyFilter !== 'all') {
-    exercises = exercises.filter(n => book[n].bodyPart === prState.bodyFilter);
-  }
-
-  const cardsContainer = document.getElementById('prCardsContainer');
-  if (!cardsContainer) { renderPRBook(); return; }
-
-  if (exercises.length === 0) {
-    cardsContainer.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;">No exercises found</div>`;
-    return;
-  }
-
-  cardsContainer.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px;">
-    ${exercises.map(name => {
-      const ex = book[name];
-      const timeBased = ex.unit === 'min' || ex.unit === 'sec';
-      const isExpanded = prState.expandedCard === name;
-      const isLogOpen = prState.logForm === name;
-      const bp = getBodyPartMeta(ex.bodyPart);
-
-      let leader = null, leaderUser = null;
-      USERS.forEach(u => {
-        const best = getUserBestPR(name, u.username);
-        if (best) {
-          if (!leader) { leader = best; leaderUser = u; }
-          else {
-            const better = timeBased ? best.value < leader.value : best.value > leader.value;
-            if (better) { leader = best; leaderUser = u; }
-          }
-        }
-      });
-
-      const myBest = getUserBestPR(name, currentUser);
-
-      const expandedHTML = isExpanded ? `
-        <div style="padding:10px 12px 12px;border-top:1px solid var(--border);">
-          <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px;">
-            ${USERS.map(u => {
-              const best = getUserBestPR(name, u.username);
-              const allLogs = (ex.logs || []).filter(l => l.username === u.username)
-                .sort((a, b) => b.date.localeCompare(a.date));
-              const histKey = name + '__' + u.username;
-              const histOpen = prState.historyOpen[histKey];
-              const histHTML = histOpen && allLogs.length > 0 ? `
-                <div style="margin:4px 0 4px 30px;background:var(--bg);border-radius:8px;padding:6px 8px;">
-                  ${allLogs.map((l, i) => `
-                    <div style="display:flex;align-items:center;gap:6px;padding:3px 0;${i < allLogs.length-1 ? 'border-bottom:1px solid var(--border);' : ''}">
-                      <div style="font-size:12px;font-weight:800;color:${bp.color};min-width:44px;">${l.value} <span style="font-size:10px;font-weight:400;color:var(--muted);">${ex.unit}</span></div>
-                      <div style="font-size:10px;color:var(--muted);flex:1;">${l.date}</div>
-                      ${l.note ? `<div style="font-size:10px;color:var(--muted);font-style:italic;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.note}</div>` : ''}
-                    </div>`).join('')}
-                </div>` : '';
-              return `
-                <div>
-                  <div style="display:flex;align-items:center;gap:8px;padding:4px 0;${allLogs.length > 0 ? 'cursor:pointer;' : ''}"
-                    onclick="${allLogs.length > 0 ? `prState.historyOpen['${histKey}']=!prState.historyOpen['${histKey}'];renderPRBook();` : ''}">
-                    <div style="width:24px;height:24px;border-radius:50%;background:${u.color};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;">${getInitial(u.username)}</div>
-                    <div style="flex:1;font-size:13px;font-weight:600;color:var(--text);">${u.username}</div>
-                    ${best
-                      ? `<div style="font-size:14px;font-weight:800;color:${bp.color};">${best.value}<span style="font-size:11px;color:var(--muted);font-weight:400;"> ${ex.unit}</span></div>
-                         ${allLogs.length > 1 ? `<div style="font-size:10px;color:var(--muted);margin-left:4px;">${histOpen ? '▲' : '▼'}</div>` : ''}`
-                      : `<div style="font-size:11px;color:var(--muted);font-style:italic;">—</div>`}
-                  </div>
-                  ${histHTML}
-                </div>`;
-            }).join('')}
+    ${USERS.map(u => {
+      const p = picks[u.username];
+      const quote = QUOTES[p.idx];
+      const mood = QUOTE_MOODS[p.mood];
+      return `
+        <div class="card" style="border-left:4px solid ${u.color};">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span class="avatar" style="background:${u.color};width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#0d1117;">${getInitial(u.username)}</span>
+            <div style="flex:1;font-size:13px;font-weight:800;color:var(--text);">Today's quote for ${quoteEsc(u.username)}</div>
+            <span style="font-size:10px;font-weight:700;color:${mood.color};border:1px solid ${mood.color};border-radius:20px;padding:2px 8px;white-space:nowrap;">${mood.label}</span>
           </div>
-          ${isLogOpen ? `
-            <div style="background:var(--bg);border-radius:10px;padding:10px;border:1.5px solid ${bp.color}30;">
-              <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">
-                ${myBest ? `Your best: <strong style="color:${bp.color}">${myBest.value} ${ex.unit}</strong>` : 'No PR yet — set one!'}
-                ${timeBased ? ' · lower is better' : ''}
-              </div>
-              <input id="prValueInput" type="number" step="0.1" min="0" placeholder="${ex.unit}" inputmode="decimal"
-                style="width:100%;box-sizing:border-box;background:var(--surface);border:1.5px solid ${bp.color};border-radius:8px;padding:8px 10px;color:var(--text);font-size:16px;font-weight:800;outline:none;margin-bottom:8px;" />
-              <div style="display:flex;gap:6px;">
-                <button onclick="submitPR('${name}')"
-                  style="flex:1;background:${bp.color};border:none;border-radius:8px;padding:9px;font-weight:700;color:#fff;cursor:pointer;font-size:13px;">🏆 Save PR</button>
-                <button onclick="prState.logForm=null;renderPRBook();"
-                  style="flex:1;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:9px;font-weight:600;color:var(--muted);cursor:pointer;font-size:12px;">Cancel</button>
-              </div>
-            </div>` : `
-            <button onclick="prState.logForm='${name}';renderPRBook();"
-              style="width:100%;background:${bp.color};border:none;border-radius:8px;padding:9px;font-weight:700;color:#fff;cursor:pointer;font-size:13px;">+ Log PR</button>`}
-        </div>` : '';
-
-      return `<div onclick="if(event.target.tagName!=='BUTTON'&&event.target.tagName!=='INPUT'){prState.expandedCard=prState.expandedCard==='${name}'?null:'${name}';if(prState.expandedCard!=='${name}')prState.logForm=null;renderPRBook();}"
-        style="background:var(--surface);border-radius:14px;cursor:pointer;border:1.5px solid ${isExpanded ? bp.color+'50' : 'var(--border)'};overflow:hidden;transition:border 0.15s;">
-        <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;">
-          <div style="width:36px;height:36px;border-radius:10px;background:${bp.bg};flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px;box-sizing:border-box;">
-            ${bp.svg}
-          </div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-size:14px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${name}</div>
-            <div style="display:inline-block;padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700;background:${bp.bg};color:${bp.color};">${bp.label}</div>
-          </div>
-          <div style="text-align:right;flex-shrink:0;">
-            ${leader
-              ? `<div style="display:flex;align-items:center;gap:4px;justify-content:flex-end;">
-                  <div style="width:18px;height:18px;border-radius:50%;background:${leaderUser.color};display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;">${getInitial(leaderUser.username)}</div>
-                  <div style="font-size:16px;font-weight:900;color:${bp.color};line-height:1;">${leader.value}</div>
-                  <div style="font-size:10px;color:var(--muted);">${ex.unit}</div>
-                </div>`
-              : `<div style="font-size:11px;color:var(--muted);font-style:italic;">No PR</div>`}
-            <div style="font-size:10px;color:var(--muted);text-align:right;margin-top:1px;">${isExpanded ? '▲' : '▼'}</div>
-          </div>
-        </div>
-        ${expandedHTML}
-      </div>`;
-    }).join('')}
-  </div>`;
-}
-
-function submitPR(exercise) {
-  const valRaw = document.getElementById('prValueInput')?.value?.trim();
-  const note   = document.getElementById('prNoteInput')?.value?.trim() || '';
-  if (!valRaw) { showToast('Enter a value', 'error'); return; }
-  const value = parseFloat(valRaw);
-  if (isNaN(value) || value < 0) { showToast('Invalid value', 'error'); return; }
-
-  const ex = getPRBook()[exercise];
-  const timeBased = ex.unit === 'min' || ex.unit === 'sec';
-  const myBest = getUserBestPR(exercise, currentUser);
-
-  if (myBest) {
-    const beats = timeBased ? value < myBest.value : value > myBest.value;
-    if (!beats) {
-      showToast(`Doesn't beat your PR of ${myBest.value} ${ex.unit} 💪`, 'error');
-      return;
-    }
-  }
-
-  ex.logs.push({ username: currentUser, value, date: localDateStr(new Date()), note });
-  saveData();
-  prState.logForm = null;
-  renderPRBook();
-  showToast(`New PR! ${value} ${ex.unit} 🏆`, 'success');
-}
-
-function submitNewExercise() {
-  const name = (document.getElementById('prNewName')?.value || prState.newName)?.trim();
-  const unit = document.getElementById('prNewUnit')?.value;
-  const bodyPartEl = document.querySelector('input[name="prNewBodyPart"]:checked');
-  const bodyPart = bodyPartEl ? bodyPartEl.value : 'fullbody';
-  if (!name) { showToast('Enter an exercise name', 'error'); return; }
-
-  const existing = prExerciseList().map(e => e.toLowerCase());
-  if (existing.includes(name.toLowerCase())) {
-    showToast('Exercise already exists', 'error'); return;
-  }
-
-  getPRBook()[name] = { unit, bodyPart, logs: [] };
-  saveData();
-  prState.showAdd = false;
-  prState.newName = '';
-  renderPRBook();
-  showToast(`"${name}" added! 💪`, 'success');
-}
-
-function prUpdateSuggestions() {
-  const el = document.getElementById('prSuggestions');
-  if (!el) return;
-  const q = (document.getElementById('prNewName')?.value || '').trim().toLowerCase();
-  if (!q) { el.innerHTML = ''; return; }
-  const matches = prExerciseList().filter(n => n.toLowerCase().includes(q));
-  if (!matches.length) { el.innerHTML = ''; return; }
-  el.innerHTML = `<div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;margin-top:4px;overflow:hidden;box-shadow:0 4px 16px #0001;">
-    ${matches.map(n => {
-      const isDupe = n.toLowerCase() === q;
-      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);background:${isDupe ? '#fef2f2' : 'var(--surface)'};">
-        <span style="font-size:13px;font-weight:600;color:${isDupe ? '#ef4444' : 'var(--text)'};">${n}</span>
-        ${isDupe ? `<span style="font-size:11px;font-weight:700;color:#ef4444;background:#fecaca;padding:2px 8px;border-radius:20px;">Already exists</span>` : ''}
-      </div>`;
-    }).join('')}
-  </div>`;
+          <div style="font-size:17px;line-height:1.5;font-weight:600;color:var(--text);font-style:italic;">“${quoteEsc(quote.q)}”</div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;">— ${quoteEsc(quote.a)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">Last 7 days: ${quoteStatsLine(p.stats)}</div>
+        </div>`;
+    }).join('')}`;
 }
 
 // ── TOAST ──

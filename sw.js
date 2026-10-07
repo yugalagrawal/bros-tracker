@@ -1,4 +1,4 @@
-const CACHE = 'bros-tracker-v6';
+const CACHE = 'bros-tracker-v8';
 const ASSETS = ['/', '/index.html'];
 
 // Install — cache the app shell
